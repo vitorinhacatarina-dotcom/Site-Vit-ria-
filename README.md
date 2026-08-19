@@ -1,4 +1,4 @@
-# Vitória Imóveis — Site Alto Tietê
+# Vitória Catarina — Corretora de Imóveis (Alto Tietê)
 
 Site estático (HTML/CSS/JS puro, sem build) com os empreendimentos do Alto Tietê
 (Mogi das Cruzes, Suzano, Arujá, Poá e Ferraz de Vasconcelos), cada um com renda

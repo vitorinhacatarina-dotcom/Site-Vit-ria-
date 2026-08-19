@@ -150,6 +150,11 @@ img { max-width: 100%; display: block; }
   .nav-toggle { display: flex; }
 }
 
+@media (max-width: 460px) {
+  .logo { font-size: 1.05rem; }
+  .logo small { display: none; }
+}
+
 /* ---------- Hero ---------- */
 .hero {
   padding: 96px 0 64px;
