@@ -32,3 +32,13 @@ pra Claude ajustar):
 
 Os textos e links de "Sobre mim" e "Contato" (WhatsApp, Instagram, e-mail)
 também estão como placeholder em `index.html` e devem ser trocados pelos reais.
+
+## Número de WhatsApp
+
+A seção "Quer comprar seu imóvel?" tem um formulário que, ao ser enviado,
+abre o WhatsApp já com os dados da pessoa preenchidos (nome, WhatsApp,
+cidade de interesse, renda e mensagem). O botão de WhatsApp da seção de
+Contato usa o mesmo número.
+
+O número já está configurado em `js/script.js`, na constante
+`WHATSAPP_NUMERO` (formato DDI 55 + DDD + número, só dígitos).

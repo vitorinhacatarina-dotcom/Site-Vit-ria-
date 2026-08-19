@@ -18,7 +18,7 @@
 
     <nav class="nav" id="mainNav">
       <a href="#empreendimentos">Empreendimentos</a>
-      <a href="#simulador">Simulador</a>
+      <a href="#simule-agora">Simule agora</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -40,7 +40,7 @@
       <p class="hero-sub">Curadoria de empreendimentos em Mogi das Cruzes, Suzano, Arujá, Poá e Ferraz de Vasconcelos — com renda ideal e simulação de cada um, pra você decidir com clareza.</p>
       <div class="hero-actions">
         <a href="#empreendimentos" class="btn btn-primary">Ver empreendimentos</a>
-        <a href="#simulador" class="btn btn-ghost">Simular minha renda</a>
+        <a href="#simule-agora" class="btn btn-ghost">Fazer minha simulação</a>
       </div>
     </div>
   </section>
@@ -77,21 +77,46 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="simulador">
-    <div class="container">
-      <div class="section-head">
-        <h2>Simulador rápido</h2>
-        <p>Coloca sua renda mensal e eu te mostro quais empreendimentos cabem no seu perfil.</p>
+  <section class="section section-alt" id="simule-agora">
+    <div class="container lead-inner">
+      <div class="lead-text">
+        <h2>Quer comprar seu imóvel?</h2>
+        <p>Faça agora a sua simulação. Preenche seus dados aqui embaixo que eu recebo tudo direto no meu WhatsApp e já te chamo com as melhores opções pro seu perfil.</p>
       </div>
 
-      <div class="simulator-box">
-        <label for="rendaInput">Sua renda mensal (R$)</label>
-        <div class="simulator-input-row">
-          <input type="number" id="rendaInput" placeholder="Ex: 5000" min="0" step="100">
-          <button class="btn btn-primary" id="simularBtn">Simular</button>
+      <form class="lead-form" id="leadForm">
+        <div class="lead-field">
+          <label for="leadNome">Nome</label>
+          <input type="text" id="leadNome" name="nome" placeholder="Seu nome" required>
         </div>
-        <p class="simulator-result" id="simuladorResultado"></p>
-      </div>
+        <div class="lead-field">
+          <label for="leadWhats">Seu WhatsApp</label>
+          <input type="tel" id="leadWhats" name="whatsapp" placeholder="(11) 91234-5678" required>
+        </div>
+        <div class="lead-field">
+          <label for="leadCidade">Cidade de interesse</label>
+          <select id="leadCidade" name="cidade" required>
+            <option value="" disabled selected>Selecione uma cidade</option>
+            <option>Mogi das Cruzes</option>
+            <option>Suzano</option>
+            <option>Arujá</option>
+            <option>Poá</option>
+            <option>Ferraz de Vasconcelos</option>
+            <option>Ainda não sei</option>
+          </select>
+        </div>
+        <div class="lead-field">
+          <label for="leadRenda">Renda mensal aproximada (R$)</label>
+          <input type="number" id="leadRenda" name="renda" placeholder="Ex: 5000" min="0" step="100" required>
+        </div>
+        <div class="lead-field lead-field-full">
+          <label for="leadMsg">Mensagem (opcional)</label>
+          <textarea id="leadMsg" name="mensagem" rows="3" placeholder="Conta um pouco mais sobre o que você procura"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary lead-submit">💬 Enviar simulação pelo WhatsApp</button>
+        <p class="lead-note">Ao enviar, o WhatsApp abre com seus dados já preenchidos — é só confirmar o envio.</p>
+      </form>
     </div>
   </section>
 

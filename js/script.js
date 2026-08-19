@@ -72,41 +72,41 @@ grid.addEventListener("click", (e) => {
   btn.textContent = isOpen ? "Ocultar simulação ▴" : "Ver exemplo de simulação ▾";
 });
 
-// Simulador rápido por renda
-const rendaInput = document.getElementById("rendaInput");
-const simularBtn = document.getElementById("simularBtn");
-const resultado = document.getElementById("simuladorResultado");
+// Formulário "Quer comprar seu imóvel?" — envia os dados pro WhatsApp
+// TROCAR pelo número real (com DDI 55 + DDD, só números), ex: "5511912345678"
+const WHATSAPP_NUMERO = "5511985900965";
 
-function simular() {
-  const renda = Number(rendaInput.value);
-  document.querySelectorAll(".card").forEach((c) => c.classList.remove("match"));
+const leadForm = document.getElementById("leadForm");
+leadForm.addEventListener("submit", (e) => {
+  e.preventDefault();
 
-  if (!renda || renda <= 0) {
-    resultado.innerHTML = "Digite uma renda válida pra eu simular pra você.";
-    return;
-  }
+  const nome = leadForm.nome.value.trim();
+  const whatsapp = leadForm.whatsapp.value.trim();
+  const cidade = leadForm.cidade.value;
+  const renda = Number(leadForm.renda.value);
+  const mensagem = leadForm.mensagem.value.trim();
 
-  const capacidadeParcela = renda * 0.3;
-  const compativeis = empreendimentos.filter((e) => e.simulacao.valorParcela <= capacidadeParcela);
+  const linhas = [
+    "Olá! Quero fazer uma simulação para comprar meu imóvel:",
+    `Nome: ${nome}`,
+    `WhatsApp: ${whatsapp}`,
+    `Cidade de interesse: ${cidade}`,
+    `Renda mensal aproximada: ${fmt(renda)}`,
+  ];
+  if (mensagem) linhas.push(`Mensagem: ${mensagem}`);
 
-  if (compativeis.length === 0) {
-    resultado.innerHTML = `Com renda de <strong>${fmt(renda)}</strong>, ainda não tenho um empreendimento dentro do perfil — me chama que eu vejo outras opções com você.`;
-    return;
-  }
+  const texto = encodeURIComponent(linhas.join("\n"));
+  window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${texto}`, "_blank");
 
-  resultado.innerHTML = `Com renda de <strong>${fmt(renda)}</strong>, você entra no perfil de <strong>${compativeis.length}</strong> empreendimento(s): ${compativeis.map((e) => e.nome).join(", ")}.`;
+  leadForm.reset();
+});
 
-  compativeis.forEach((e) => {
-    const card = document.querySelector(`.card[data-id="${e.id}"]`);
-    if (card) card.classList.add("match");
-  });
-
-  const firstMatch = document.querySelector(".card.match");
-  if (firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+// Botão de WhatsApp da seção de contato usa o mesmo número
+const whatsappBtn = document.getElementById("whatsappBtn");
+if (whatsappBtn) {
+  whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMERO}`;
+  whatsappBtn.target = "_blank";
 }
-
-simularBtn.addEventListener("click", simular);
-rendaInput.addEventListener("keydown", (e) => { if (e.key === "Enter") simular(); });
 
 // Header com sombra ao rolar
 const header = document.getElementById("siteHeader");
