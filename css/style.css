@@ -1,13 +1,13 @@
 :root {
-  --bg: #faf8f5;
-  --bg-alt: #f1ede7;
-  --text: #2b2622;
-  --text-soft: #6b6058;
-  --accent: #c1694f;
-  --accent-dark: #a8543c;
-  --sage: #7c9473;
+  --bg: #faf6f1;
+  --bg-alt: #efe4d8;
+  --text: #2b2119;
+  --text-soft: #6e5b4c;
+  --accent: #7a4e2d;
+  --accent-dark: #5c3a1e;
+  --sage: #a9763f;
   --card-bg: #ffffff;
-  --border: #e8e2da;
+  --border: #e6dcce;
   --radius: 16px;
   --shadow: 0 8px 24px rgba(43, 38, 34, 0.06);
   --shadow-hover: 0 16px 36px rgba(43, 38, 34, 0.12);
@@ -323,34 +323,58 @@ img { max-width: 100%; display: block; }
 
 .card.match { outline: 2px solid var(--sage); outline-offset: 3px; }
 
-/* ---------- Simulador ---------- */
-.simulator-box {
+/* ---------- Simule agora (captação de lead) ---------- */
+.lead-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 48px;
+  align-items: start;
+}
+.lead-text h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
+.lead-text p { color: var(--text-soft); max-width: 380px; }
+
+.lead-form {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 32px;
-  max-width: 480px;
   box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
-.simulator-box label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 10px; }
-.simulator-input-row { display: flex; gap: 12px; }
-.simulator-input-row input {
-  flex: 1;
-  padding: 13px 16px;
+.lead-field { display: flex; flex-direction: column; gap: 8px; }
+.lead-field-full { grid-column: 1 / -1; }
+.lead-field label { font-weight: 600; font-size: 0.88rem; }
+.lead-field input,
+.lead-field select,
+.lead-field textarea {
+  padding: 12px 14px;
   border-radius: 10px;
   border: 1.5px solid var(--border);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-family: var(--font-body);
   background: var(--bg);
+  color: var(--text);
+  resize: vertical;
 }
-.simulator-input-row input:focus { outline: none; border-color: var(--accent); }
-.simulator-result {
-  margin-top: 18px;
-  font-size: 0.94rem;
+.lead-field input:focus,
+.lead-field select:focus,
+.lead-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.lead-submit { grid-column: 1 / -1; justify-content: center; margin-top: 6px; }
+.lead-note {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
   color: var(--text-soft);
-  min-height: 1.4em;
+  text-align: center;
 }
-.simulator-result strong { color: var(--sage); }
+@media (max-width: 700px) {
+  .lead-inner { grid-template-columns: 1fr; }
+  .lead-form { grid-template-columns: 1fr; }
+}
 
 /* ---------- Sobre ---------- */
 .about-inner {
