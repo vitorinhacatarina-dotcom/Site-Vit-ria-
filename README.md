@@ -40,6 +40,5 @@ abre o WhatsApp já com os dados da pessoa preenchidos (nome, WhatsApp,
 cidade de interesse, renda e mensagem). O botão de WhatsApp da seção de
 Contato usa o mesmo número.
 
-Hoje esse número está como placeholder em `js/script.js`, na constante
-`WHATSAPP_NUMERO`. Troque pelo número real (DDI 55 + DDD + número, só
-dígitos, ex: `"5511912345678"`).
+O número já está configurado em `js/script.js`, na constante
+`WHATSAPP_NUMERO` (formato DDI 55 + DDD + número, só dígitos).

@@ -74,7 +74,7 @@ grid.addEventListener("click", (e) => {
 
 // Formulário "Quer comprar seu imóvel?" — envia os dados pro WhatsApp
 // TROCAR pelo número real (com DDI 55 + DDD, só números), ex: "5511912345678"
-const WHATSAPP_NUMERO = "5511999999999";
+const WHATSAPP_NUMERO = "5511985900965";
 
 const leadForm = document.getElementById("leadForm");
 leadForm.addEventListener("submit", (e) => {
